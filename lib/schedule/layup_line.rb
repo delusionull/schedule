@@ -67,32 +67,78 @@ module Schedule
       /\!~(.+?)( |$)/.match(@lines[0][:ord_line_comment]).to_a[1].to_s
     end
 
+    def attn_flag
+      #pk315 ? pk315 : inspect
+      [pk315, inspect_flg, fr_backer, black_backer].compact.uniq.join(' ')
+    end
+
+    def ln_instructions
+      get_ln_instr
+    end
+
     private
 
     def panel_config
       PanelConfig.new(@lines, @pn_info)
     end
 
+    def get_ln_instr
+      text = ''
+      text = " *29 max stack count*" if @lines[0][:ship_to_name].start_with?("GRID")
+      return text
+    end
+
+    def inspect_flg
+      "INSPECT" if @lines[0][:ship_to_name].upcase.start_with?("WURTH")
+    end
+
+    def pk315
+      "PK315" if @lines[0][:com_part_num].upcase.end_with?("PK315")
+    end
+
+    def fr_backer
+      "FR BAKR" if @lines[0][:com_part_num].upcase.start_with?("BACKER0264")
+    end
+
+    def black_backer
+      com_pn = @lines[0][:com_part_num]
+      #print com_pn
+      "BLACK BAKR" if @lines[0][:com_part_num].upcase.start_with?("BACKER0292")
+    end
+
     def pn_info
       #ap @part_num
+      # why doesn't pn # W 60335PB1640848 work?
+      # but pn # W60350PB173113841 does
+      # changing this line:
+      #(?<back>(#{Schedule::Constants::BACK_CODES*'|'}|.{4}.*)) # the two digit back code
+      # to this:
+      #(?<back>(#{Schedule::Constants::BACK_CODES*'|'}|.{3}.*)) # the two digit back code
       return afi_pn_info if @part_num[0..1] == '0-'
       return cust_pn_info if /CUST/.match(@part_num)
       /
-      (?<vend>(#{Schedule::Constants::VEND.keys*'|'})?)        # the laminate vendor indicator
+      (?<vend>(#{Schedule::Constants::VEND.keys*'|'})?)        # optional lam vendor indicator
       (?<face>(#{Schedule::Constants::FACE_CODES*'|'}|.{3}.*)) # the face code
       (?<core>#{Schedule::Constants::CORE_CODES*'|'})          # the two digit core code
       (?<thick>[0-5]\d)                                        # the panel thickness
-      (?<back>(#{Schedule::Constants::BACK_CODES*'|'}|.{4}.*)) # the two digit back code
+      (?<back>(#{Schedule::Constants::BACK_CODES*'|'}|.{4}.*)) # the back code
       (?<size>#{Schedule::Constants::SIZE.keys*'|'})           # the two digit size code
       (?<orientation>[UD]?)                                    # the panel orientation
       /x.match(@part_num)
     end
 
     def afi_pn_info
-      thick = /0-.*-.*-([0-5]\d)/.match(@part_num)[1]
-      afi_size = /0-.*-.*-[0-5]\d(#{Schedule::Constants::AFI_INFOR_SIZE.keys*'|'})/.match(@part_num)[1]
+      thick = /0-[^-]*-[^-]*-([0-5]\d)/.match(@part_num)[1]
+      afi_size = /0-[^-]*-[^-]*-[0-5]\d(#{Schedule::Constants::AFI_INFOR_SIZE.keys*'|'})/.match(@part_num)[1]
       size = Schedule::Constants::AFI_INFOR_SIZE[afi_size]
-      back = /SAME/.match(@part_num) ? 'G2' : ''
+      back =
+        if /SAME/.match(@part_num)
+          'G2'
+        elsif /203-/.match(@part_num)
+          'BK'
+        else
+          ''
+        end
       return {:thick => thick, :size => size, :back => back, :face => '', :core => '' }
     end
 

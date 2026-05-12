@@ -55,7 +55,13 @@ module Schedule
       so.layup_lines.lines.each do |ln|
         shaz_size = Schedule::Constants::SIZE[ln.size][:shazam]
         shaz_comp, shaz_exclude = 0, 0
-        shaz_comment = ln.line_num.to_s + '.' + ln.face.instructions + ln.core.instructions
+        # if both face instr and back instr contain FACE TO FACE return face instr
+        # else if one contains FACE TO FACE and the other does not, return face instr minus FACE TO FACE
+        shaz_comment = ln.line_num.to_s + '.' +
+                       ln.ln_instructions +
+                       ln.face.instructions +
+                       ln.back.instructions +
+                       ln.core.instructions
         shaz_line = "L#{ln.line_num.to_i.to_s.rjust(3, '0')}"
         po_face = ''
         po_back = ''
@@ -74,7 +80,10 @@ module Schedule
                            ln.wo_num, ln.wt_num, ln.face.desc1, ln.face.desc2,
                            ln.back.desc1, ln.back.desc2, ln.part_num, ln.desc1,
                            ln.desc2, ln.face.prodcat, ln.back.prodcat, ln.weight,
-                           ln.face.weight, ln.back.weight, ln.core.weight, ln.customer_pn)
+                           ln.face.weight, ln.back.weight, ln.core.weight, ln.customer_pn,
+                           ln.face.prodstattype, ln.back.prodstattype, ln.core.bins,
+                           ln.attn_flag
+                          )
         update_notes(ln.wo_num)
       end
     end
@@ -111,7 +120,8 @@ module Schedule
                            wo_num, wt_num, face_desc1, face_desc2,
                            back_desc1, back_desc2, fg_part_num, fg_desc1,
                            fg_desc2, face_prodcat, back_prodcat, fg_weight,
-                           face_weight, back_weight, core_weight, customer_pn
+                           face_weight, back_weight, core_weight, customer_pn,
+                           face_stattype, back_stattype, core_bin, attn_flag
                           )
       if $opts.debug
         ap "VALUES (#{job}, #{shaz_size}, \'#{qty}\', \'#{top}\', \'#{thick}\',
@@ -121,7 +131,8 @@ module Schedule
           \'#{wo_num}\', \'#{wt_num}\', \'#{face_desc1}\', \'#{face_desc2}\',
           \'#{back_desc1}\', \'#{back_desc2}\', \'#{fg_part_num}\', \'#{fg_desc1}\',
           \'#{fg_desc1}\', \'#{face_prodcat}\', \'#{back_prodcat}\', \'#{fg_weight}\',
-          \'#{face_weight}\', \'#{back_weight}\', \'#{core_weight}\', \'#{customer_pn}\' )"
+          \'#{face_weight}\', \'#{back_weight}\', \'#{core_weight}\', \'#{customer_pn}\',
+          \'#{face_stattype}\', \'#{back_stattype}\', \'#{core_bin}\', \'#{attn_flag}\' )"
       end
       return if ($opts.debug || $opts.test)
       Schedule::DBs::DB_SCHED.run(
@@ -133,7 +144,8 @@ module Schedule
          WoNumber, WtNumber, TopDesc1, TopDesc2,
          BotDesc1, BotDesc2, FGPartNum, FGPartDesc1,
          FGPartDesc2, ProdcatTop, ProdcatBot, FGPartWeight,
-         TopWeight, BotWeight, LayupCoreSumWeight, LabelInfoSupplimental)
+         TopWeight, BotWeight, LayupCoreSumWeight, LabelInfoSupplimental,
+         TopStatustype, BotStatustype, InforBinCore, AttnFlg)
       VALUES (#{job}, #{shaz_size}, \'#{qty}\', \'#{top}\', \'#{thick}\',
             \'#{core}\', \'#{bottom}\', \'#{shaz_comment}\', \'#{shaz_line}\',
             \'#{po_face}\', \'#{po_back}\', #{po_date}, #{lu_date}, #{lu_ship_date},
@@ -141,7 +153,8 @@ module Schedule
             \'#{wo_num}\', \'#{wt_num}\', \'#{face_desc1}\', \'#{face_desc2}\',
             \'#{back_desc1}\', \'#{back_desc2}\', \'#{fg_part_num}\', \'#{fg_desc1}\',
             \'#{fg_desc1}\', \'#{face_prodcat}\', \'#{back_prodcat}\', \'#{fg_weight}\',
-            \'#{face_weight}\', \'#{back_weight}\', \'#{core_weight}\', \'#{customer_pn}\' )")
+            \'#{face_weight}\', \'#{back_weight}\', \'#{core_weight}\', \'#{customer_pn}\', 
+            \'#{face_stattype}\', \'#{back_stattype}\', \'#{core_bin}\', \'#{attn_flag}\' )")
     end
 
     def job_id

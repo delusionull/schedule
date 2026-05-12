@@ -44,7 +44,7 @@ module Schedule
     end
 
     def get_specific_sos
-      Schedule::DBs::DB_INFOR.fetch(Schedule::Queries::SPECIFIC_SOS, $opts.sos, $opts.sos).all
+      Schedule::DBs::DB_INFOR.fetch(Schedule::Queries::SPECIFIC_SOS, $opts.sos, $opts.sos, $opts.sos).all
     end
 
     def get_so_nums

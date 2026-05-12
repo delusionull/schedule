@@ -30,6 +30,10 @@ module Schedule
       Schedule::Po.new(wonum, code, prodcat)  # material_code will be passed in here
     end
 
+    def prodstattype
+      @lines.find { |h| h[:sequence_num] == line_num }[:prod_stattype]
+    end
+
     def prodcat
       return '' if raw
       @lines.find { |h| h[:sequence_num] == line_num }[:product_category]
@@ -72,8 +76,13 @@ module Schedule
 
     def get_lam_instructions
       text = ''
+      text << " NOT F2F!! " if code.start_with?("8213K28")
+      text << " USE MG, NOT FR!! " if code.start_with?("W465CA")
       text << " *RAW 1 SIDE*" if raw
+      text << " *USE BLACK BACKER!!* " if code.start_with?("BACKER0292")
       text << " *USE 204 BACKER*" if @panel_config.backer204
+      text << " *F2F*" if @panel_config.backer203
+      text << " *F2F IF VG*" if @panel_config.resin
       return text
     end
   end

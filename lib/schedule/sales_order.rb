@@ -66,14 +66,14 @@ module Schedule
     end
 
     def skip
-      ( skip_not_found || skip_lines_not_conseq ) ? true : false
+      ( skip_not_found || skip_lines_not_conseq || skip_paragon_bad_pn) ? true : false
     end
 
     private
 
     def skip_not_found
       if @so_qry_lines.count < 1
-        puts "Skipping #{@so_num}. Order not found in Infor DB".white.on_red.bold
+        puts "Skipping #{@so_num}. Order not found in Infor DB.".white.on_red.bold
         true
       else
         false
@@ -83,7 +83,7 @@ module Schedule
     def skip_lines_not_conseq
       if non_conseq(@so_qry_lines)
         ap @so_qry_lines if $opts.debug
-        puts "Skipping #{@so_num}. Order lines are not consecutive".white.on_red.bold
+        puts "Skipping #{@so_num}. Order lines are not consecutive.".white.on_red.bold
         true
       else
         false
@@ -93,6 +93,17 @@ module Schedule
     def non_conseq(lns)
       ln_nos = lns.map{|x| x[:ord_line_num]}.uniq
       ln_nos.max === ln_nos.length ? false : true
+    end
+
+    def skip_paragon_bad_pn
+      return false unless ship_to_name =~ /paragon/i
+      layup_lines.lines.each do |cpn|
+        if cpn.customer_pn == ''
+          puts "Skipping #{@so_num}. Order is missing customer part number.".white.on_red.bold
+          return true
+        end
+      end
+      return false
     end
   end
 end

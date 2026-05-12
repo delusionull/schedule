@@ -12,6 +12,10 @@ module Schedule
       c.empty? ? ["No core. Check core codes."] : c
     end
 
+    def bins
+      @lines.find { |h| h[:sequence_num] == line_num }[:prod_bin]
+    end
+
     def weight
       codes.sum{|code| wt(code)}
     end
@@ -28,16 +32,22 @@ module Schedule
       end
     end
 
+    def line_num
+      @panel_config.core_last_line
+    end
+
     def wt(code)
       @lines.find { |h| h[:com_part_num] == code }[:prod_weight].to_i
     end
 
     def get_core_instructions
       text = ''
+      text << " cut down 5x12 and adjust" if @panel_config.cut5x12
       text << " *GLUE #{codes*' + '} CORES TOGETHER*" if codes.count > 1
-      text << " *USE FIRE RATED GLUE*" if @panel_config.frglue
+      text << " *USE FR GLUE*" if @panel_config.frglue
       text << " *USE METAL GLUE*" if @panel_config.metalglue
       text << " cust core" if @panel_config.customer_core
+      text << ' RUN 13 MIL ++' if @panel_config.europine
       return text
     end
   end

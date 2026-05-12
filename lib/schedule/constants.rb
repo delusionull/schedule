@@ -17,11 +17,11 @@ module Schedule
     }
 
     CORE_CODES = %w(
-      PB PF P1 PM PS PN PR MD MB MF MG MM MS MN ML XN XS VM
-      Y1 YA YB YC YG YL YM YN YR YS YV YW YX DO CC VP CS CUST ZZ
+      PB PF P1 PM PS PN PR MD MB MF MG MM MR MS MN ML XN XS VM
+      Y1 YA YB YC YG YL YM YN YR YS YU YV YW YX DO CC VP CS CUST ZZ
     )
 
-    FACE_CODES = %w( BK LW LP LB LA LG RE RA CS VN
+    FACE_CODES = %w( BK LW LP LB LC LA LG LL RE RA RW CS VN MT 408 418 419
                      THYS THYSWFR THYSFFR THYSPFR THYSNFR FORBO LOFT 
                      B4 B6 BA BB BC BD BE BF BG BH BI BJ BL BM
                      BN BO BP BQ BR BS BT BU BV BW BX BY BZ )
@@ -38,7 +38,9 @@ module Schedule
       "32" => {:inches => "36144", :shazam => 53},
       "M4" => {:inches => "4878",  :shazam => 61},
       "M8" => {:inches => "3896",  :shazam => 62},
+      "46" => {:inches => "4872",  :shazam => 63},
       "48" => {:inches => "4896",  :shazam =>  1},
+      "49" => {:inches => "48108", :shazam => 59},
       "41" => {:inches => "48120", :shazam =>  2},
       "42" => {:inches => "48144", :shazam =>  3},
       "AA" => {:inches => "51120", :shazam => 47},
@@ -62,6 +64,7 @@ module Schedule
       "36120"    => "36120",
       "36144"    => "36144",
       "4878"     => "4878",
+      "4872"     => "4872",
       "3896"     => "3896",
       "4896"     => "4896",
       "48120"    => "48120",
@@ -87,14 +90,18 @@ module Schedule
       "41" => "41",
       "14" => "41",
       "42" => "42",
+      "24" => "42",
       "58" => "58",
+      "85" => "58",
       "51" => "51",
+      "15" => "51",
       "52" => "52",
+      "25" => "52",
     }
 
     THICK = {
       "00" => {:decimal => 0.0,     :fraction => "0"},
-      "02" => {:decimal => 0.0625,  :fraction => "1/16"},
+      "02" => {:decimal => 0.09,    :fraction => "3/32"},
       "03" => {:decimal => 0.125,   :fraction => "1/8"},
       "05" => {:decimal => 0.1875,  :fraction => "3/16"},
       "06" => {:decimal => 0.25,    :fraction => "1/4"},
@@ -102,6 +109,7 @@ module Schedule
       "09" => {:decimal => 0.34375, :fraction => "11/32"},
       "10" => {:decimal => 0.375,   :fraction => "3/8"},
       "11" => {:decimal => 0.4375,  :fraction => "7/16"},
+      "12" => {:decimal => 0.5,     :fraction => "1/2"},
       "13" => {:decimal => 0.5,     :fraction => "1/2"},
       "14" => {:decimal => 0.5625,  :fraction => "9/16"},
       "16" => {:decimal => 0.625,   :fraction => "5/8"},
@@ -113,7 +121,7 @@ module Schedule
       "24" => {:decimal => 0.9375,  :fraction => "15/16"},
       "25" => {:decimal => 1.0,     :fraction => "1"},
       "27" => {:decimal => 1.0625,  :fraction => "1-1/16"},
-      "28" => {:decimal => 1.0625,  :fraction => "1-1/16"},
+      "28" => {:decimal => 1.125,   :fraction => "1-1/8"},
       "29" => {:decimal => 1.125,   :fraction => "1-1/8"},
       "30" => {:decimal => 1.1875,  :fraction => "1-3/16"},
       "32" => {:decimal => 1.25,    :fraction => "1-1/4"},

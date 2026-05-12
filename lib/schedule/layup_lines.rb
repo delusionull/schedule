@@ -12,6 +12,8 @@ module Schedule
     private
 
     def collect_lines(lns)
+      #lns.group_by { |h| h[:wo_num] }.values.map { |rows| LayupLine.new(rows) }
+
       1.upto(lines_count(lns)).collect do |line_num|
         LayupLine.new(lns.find_all { |h| h[:ord_line_num] == line_num })
       end

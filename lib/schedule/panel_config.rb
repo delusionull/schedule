@@ -27,19 +27,48 @@ module Schedule
       @pn_info[:core][1] == 'F'
     end
 
+    def cut5x12
+      result = false
+      @lines.each do |l|
+        result = true if l[:com_part_num].upcase == 'PB10506'
+      end
+      return result
+    end
+
     def metalglue
       @lines.each{|l| return true if l[:com_part_num].upcase.start_with?('MDO')}
+      @lines.each{|l| return true if l[:com_part_num].upcase.include?('CA2514')}
       @lines.each{|l| return true if l[:com_part_num].upcase.start_with?('PLY') &&
                                     !l[:com_part_num].upcase.include?('MDF') &&
                                     !l[:com_part_num].upcase.include?('BALTIC') &&
+                                    !l[:com_part_num].upcase.include?('EUROPINE') &&
+                                    !l[:com_part_num].upcase.include?('EUCALYPTUS') &&
                                     !l[:com_part_num].upcase.include?('ACFIR')}
       @lines.each{|l| return true if l[:part_num].upcase.start_with?('FORBO')}
       @pn_info[:core] == 'DO'
     end
 
+    def europine
+      result = false
+      @lines.each do |l|
+        result = true if l[:com_part_num].upcase == 'PLY075EUROPINE0408'
+      end
+      return result
+    end
+
     def backer204
       @pn_info[:back] == 'BL' ||
       @pn_info[:face] == 'BL'
+    end
+
+    def backer203
+      @pn_info[:back] == 'BK' ||
+      @pn_info[:face] == 'BK'
+    end
+
+    def resin
+      @pn_info[:back] == 'RE' ||
+      @pn_info[:face] == 'RE'
     end
 
     def customer_core
