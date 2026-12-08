@@ -19,7 +19,9 @@ module Schedule
 
     def bin
       return '' if nobin
-      @lines.find { |h| h[:sequence_num] == line_num }[:prod_bin]
+      row = @lines.find { |h| h[:sequence_num] == line_num }
+      bins = [row[:prod_bin], row[:prod_detail]].map { |b| b.to_s.strip }.reject { |b| b.empty? || b == '--' }
+      bins.empty? ? '--' : bins.uniq.join(' ')
     end
 
     def qty_on_hand
