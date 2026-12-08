@@ -74,9 +74,9 @@ module Schedule
       access_text(typed.to_s)
     end
 
-    def stager_note(line_tag)
+    def with_notes(instructions)
       notes = note_lines.map { |l| NOTE_LINE.match(l).to_a[1].to_s.strip }.reject(&:empty?)
-      access_text([line_tag, notes.join('; ')].reject(&:empty?).join(' '))
+      access_text([instructions, notes.join('; ')].reject(&:empty?).join(' '))
     end
 
     def attn_flag

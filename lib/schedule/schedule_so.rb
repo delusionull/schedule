@@ -57,12 +57,12 @@ module Schedule
         shaz_comp, shaz_exclude = 0, 0
         # if both face instr and back instr contain FACE TO FACE return face instr
         # else if one contains FACE TO FACE and the other does not, return face instr minus FACE TO FACE
-        shaz_comment = ln.line_num.to_s + '.' +
-                       ln.ln_instructions +
-                       ln.face.instructions +
-                       ln.back.instructions +
-                       ln.core.instructions
-        shaz_line = ln.stager_note("L#{ln.line_num.to_i.to_s.rjust(3, '0')}")
+        shaz_comment = ln.with_notes(ln.line_num.to_s + '.' +
+                                     ln.ln_instructions +
+                                     ln.face.instructions +
+                                     ln.back.instructions +
+                                     ln.core.instructions)
+        shaz_line = "L#{ln.line_num.to_i.to_s.rjust(3, '0')}"
         po_face = ''
         po_back = ''
         po_date = if ln.face.po.date || ln.back.po.date
