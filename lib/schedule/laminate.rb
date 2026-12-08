@@ -80,9 +80,6 @@ module Schedule
       text << " USE MG, NOT FR!! " if code.start_with?("W465CA")
       text << " *RAW 1 SIDE*" if raw
       text << " *USE BLACK BACKER!!* " if code.start_with?("BACKER0292")
-      text << " *USE 204 BACKER*" if @panel_config.backer204
-      text << " *F2F*" if @panel_config.backer203
-      text << " *F2F IF VG*" if @panel_config.resin
       return text
     end
   end

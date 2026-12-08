@@ -109,6 +109,9 @@ module Schedule
       text = ''
       text = " LOOK! ➔ *29 max stack count*" if @lines[0][:ship_to_name].start_with?("GRID")
       text = " if Dolphin Grey lam ➔ *USE METAL GLUE*" if @lines[0][:ship_to_name].start_with?("HARDWOODS SPECIALTY")
+      text << " *USE 204 BACKER*" if @panel_config.backer204
+      text << " *F2F*" if @panel_config.backer203
+      text << " *F2F IF VG*" if @panel_config.resin
       return text
     end
 
