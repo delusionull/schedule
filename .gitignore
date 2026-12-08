@@ -59,3 +59,4 @@ tags
 # credentials
 /lib/schedule/credentials.rb
 
+*.csv

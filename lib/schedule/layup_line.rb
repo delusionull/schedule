@@ -84,7 +84,8 @@ module Schedule
 
     def get_ln_instr
       text = ''
-      text = " *29 max stack count*" if @lines[0][:ship_to_name].start_with?("GRID")
+      text = " LOOK! ➔ *29 max stack count*" if @lines[0][:ship_to_name].start_with?("GRID")
+      text = " if Dolphin Grey lam ➔ *USE METAL GLUE*" if @lines[0][:ship_to_name].start_with?("HARDWOODS SPECIALTY")
       return text
     end
 
