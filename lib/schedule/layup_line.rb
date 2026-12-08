@@ -63,8 +63,20 @@ module Schedule
       @lines[0][:fg_desc2].gsub(/[^\w ]/, '')
     end
 
+    PN_LINE = /\A\s*PN\s*:\s*(.*)\z/i
+    OLD_PN = /!~(.+?)( |$)/
+    NOTE_LINE = /\A\s*NOTE\s*:\s*(.*)\z/i
+    TEXT_FIELD_MAX = 255
+
     def customer_pn
-      /\!~(.+?)( |$)/.match(@lines[0][:ord_line_comment]).to_a[1].to_s
+      typed = note_lines.map { |l| PN_LINE.match(l).to_a[1].to_s.strip }.find { |t| !t.empty? }
+      typed ||= note_lines.map { |l| OLD_PN.match(l).to_a[1].to_s }.find { |t| !t.empty? }
+      access_text(typed.to_s)
+    end
+
+    def stager_note(line_tag)
+      notes = note_lines.map { |l| NOTE_LINE.match(l).to_a[1].to_s.strip }.reject(&:empty?)
+      access_text([line_tag, notes.join('; ')].reject(&:empty?).join(' '))
     end
 
     def attn_flag
@@ -77,6 +89,17 @@ module Schedule
     end
 
     private
+
+    # Every component row repeats the line's comments.
+    def note_lines
+      @note_lines ||= @lines.flat_map { |row| (1..16).map { |n| row[:"ord_line_note#{n}"].to_s.strip } }
+                            .reject(&:empty?).uniq
+    end
+
+    # Short Text holds 255; the insert quotes values with '.
+    def access_text(text)
+      text[0, TEXT_FIELD_MAX].gsub("'", "''")
+    end
 
     def panel_config
       PanelConfig.new(@lines, @pn_info)

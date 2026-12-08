@@ -62,7 +62,7 @@ module Schedule
                        ln.face.instructions +
                        ln.back.instructions +
                        ln.core.instructions
-        shaz_line = "L#{ln.line_num.to_i.to_s.rjust(3, '0')}"
+        shaz_line = ln.stager_note("L#{ln.line_num.to_i.to_s.rjust(3, '0')}")
         po_face = ''
         po_back = ''
         po_date = if ln.face.po.date || ln.back.po.date

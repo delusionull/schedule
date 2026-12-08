@@ -1,5 +1,7 @@
 module Schedule
   class Queries
+    NOTE_COLUMNS = (1..16).map { |n| "pro2dw.com.noteln##" + n.to_s + " AS ord_line_note" + n.to_s }.join(",\n")
+
     ALL_SOS = <<~EOS
     SELECT
       CAST(pro2dw.oeel.orderno AS INT)    AS sales_order,
@@ -33,7 +35,7 @@ module Schedule
            pro2dw.oeeh.shiptocity         AS city,
            pro2dw.oeeh.shiptost           AS state,
            pro2dw.oeeh.shiptozip          AS zip,
-           pro2dw.com.noteln##1           AS ord_line_comment,
+           #{NOTE_COLUMNS},
       NVL(TRIM(pro2dw.icsw.binloc1),'--') AS prod_bin,
            pro2dw.icsw.binloc2            AS prod_detail,
            pro2dw.icsw.statustype         AS prod_stattype,
@@ -73,6 +75,7 @@ module Schedule
       LEFT JOIN pro2dw.com   ON pro2dw.oeel.orderno = pro2dw.com.orderno
                              AND pro2dw.oeel.ordersuf = pro2dw.com.ordersuf
                              AND pro2dw.oeel.lineno_ = pro2dw.com.lineno_
+                             AND pro2dw.com.comtype = 'oe'
       INNER JOIN pro2dw.icsp  ON UPPER(pro2dw.oeelk.shipprod) = UPPER(pro2dw.icsp.prod)
       INNER JOIN pro2dw.icsw  ON pro2dw.icsp.cono = pro2dw.icsw.cono
                              AND UPPER(pro2dw.icsp.prod) = UPPER(pro2dw.icsw.prod)
@@ -114,7 +117,7 @@ module Schedule
            pro2dw.oeeh.shiptocity         AS city,
            pro2dw.oeeh.shiptost           AS state,
            pro2dw.oeeh.shiptozip          AS zip,
-           pro2dw.com.noteln##1           AS ord_line_comment,
+           #{NOTE_COLUMNS},
       NVL(TRIM(pro2dw.icsw.binloc1),'--') AS prod_bin,
            pro2dw.icsw.binloc2            AS prod_detail,
            pro2dw.icsw.statustype         AS prod_stattype,
@@ -158,6 +161,7 @@ module Schedule
       LEFT JOIN pro2dw.com   ON pro2dw.oeel.orderno = pro2dw.com.orderno
                              AND pro2dw.oeel.ordersuf = pro2dw.com.ordersuf
                              AND pro2dw.oeel.lineno_ = pro2dw.com.lineno_
+                             AND pro2dw.com.comtype = 'oe'
       INNER JOIN pro2dw.icsp  ON UPPER(pro2dw.oeelk.shipprod) = UPPER(pro2dw.icsp.prod)
       INNER JOIN pro2dw.icsw  ON pro2dw.icsp.cono = pro2dw.icsw.cono
                              AND UPPER(pro2dw.icsp.prod) = UPPER(pro2dw.icsw.prod)
@@ -201,7 +205,7 @@ module Schedule
            pro2dw.oeeh.shiptocity         AS city,
            pro2dw.oeeh.shiptost           AS state,
            pro2dw.oeeh.shiptozip          AS zip,
-           pro2dw.com.noteln##1           AS ord_line_comment,
+           #{NOTE_COLUMNS},
       NVL(TRIM(pro2dw.icsw.binloc1),'--') AS prod_bin,
            pro2dw.icsw.binloc2            AS prod_detail,
            pro2dw.icsw.statustype         AS prod_stattype,
@@ -241,6 +245,7 @@ module Schedule
       LEFT JOIN pro2dw.com   ON pro2dw.oeel.orderno = pro2dw.com.orderno
                              AND pro2dw.oeel.ordersuf = pro2dw.com.ordersuf
                              AND pro2dw.oeel.lineno_ = pro2dw.com.lineno_
+                             AND pro2dw.com.comtype = 'oe'
       INNER JOIN pro2dw.icsp  ON UPPER(pro2dw.oeelk.shipprod) = UPPER(pro2dw.icsp.prod)
       INNER JOIN pro2dw.icsw  ON pro2dw.icsp.cono = pro2dw.icsw.cono
                              AND UPPER(pro2dw.icsp.prod) = UPPER(pro2dw.icsw.prod)
@@ -283,7 +288,7 @@ module Schedule
            pro2dw.oeeh.shiptocity         AS city,
            pro2dw.oeeh.shiptost           AS state,
            pro2dw.oeeh.shiptozip          AS zip,
-           pro2dw.com.noteln##1           AS ord_line_comment,
+           #{NOTE_COLUMNS},
       NVL(TRIM(pro2dw.icsw.binloc1),'--') AS prod_bin,
            pro2dw.icsw.binloc2            AS prod_detail,
            pro2dw.icsw.statustype         AS prod_stattype,
@@ -327,6 +332,7 @@ module Schedule
       LEFT JOIN pro2dw.com   ON pro2dw.oeel.orderno = pro2dw.com.orderno
                              AND pro2dw.oeel.ordersuf = pro2dw.com.ordersuf
                              AND pro2dw.oeel.lineno_ = pro2dw.com.lineno_
+                             AND pro2dw.com.comtype = 'oe'
       INNER JOIN pro2dw.icsp  ON UPPER(pro2dw.oeelk.shipprod) = UPPER(pro2dw.icsp.prod)
       INNER JOIN pro2dw.icsw  ON pro2dw.icsp.cono = pro2dw.icsw.cono
                              AND UPPER(pro2dw.icsp.prod) = UPPER(pro2dw.icsw.prod)
@@ -369,7 +375,7 @@ module Schedule
            pro2dw.oeeh.shiptocity         AS city,
            pro2dw.oeeh.shiptost           AS state,
            pro2dw.oeeh.shiptozip          AS zip,
-           pro2dw.com.noteln##1           AS ord_line_comment,
+           #{NOTE_COLUMNS},
       NVL(TRIM(pro2dw.w.binloc1),'--')    AS prod_bin,
            pro2dw.w.binloc2               AS prod_detail,
            pro2dw.w.statustype            AS prod_stattype,
@@ -402,6 +408,7 @@ module Schedule
       LEFT JOIN pro2dw.com    ON pro2dw.oeel.orderno = pro2dw.com.orderno
                              AND pro2dw.oeel.ordersuf = pro2dw.com.ordersuf
                              AND pro2dw.oeel.lineno_ = pro2dw.com.lineno_
+                             AND pro2dw.com.comtype = 'oe'
       INNER JOIN pro2dw.icsp  ON UPPER(pro2dw.kpsk.comprod) = UPPER(pro2dw.icsp.prod)
       INNER JOIN pro2dw.icsw w ON pro2dw.icsp.cono = pro2dw.w.cono
                              AND UPPER(pro2dw.icsp.prod) = UPPER(pro2dw.w.prod)
