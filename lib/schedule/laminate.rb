@@ -17,10 +17,14 @@ module Schedule
       getsize(code)
     end
 
+    # A date typed into a bin field: MMDDYY, sometimes with a suffix (081722-04).
+    DATE_IN_BIN = /\A(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\d\d(-\w+)?\z/
+
     def bin
       return '' if nobin
       row = @lines.find { |h| h[:sequence_num] == line_num }
-      bins = [row[:prod_bin], row[:prod_detail]].map { |b| b.to_s.strip }.reject { |b| b.empty? || b == '--' }
+      bins = [row[:prod_bin], row[:prod_detail]].map { |b| b.to_s.strip }
+                                                .reject { |b| b.empty? || b == '--' || b =~ DATE_IN_BIN }
       bins.empty? ? '--' : bins.uniq.join(' ')
     end
 
